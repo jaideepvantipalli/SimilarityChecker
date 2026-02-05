@@ -3,6 +3,9 @@ import axios from 'axios';
 import ResultDisplay from './components/ResultDisplay';
 import './App.css';
 
+// Get API URL from environment variable, fallback to localhost for development
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 function App() {
     const [sentence1, setSentence1] = useState('');
     const [sentence2, setSentence2] = useState('');
@@ -22,7 +25,7 @@ function App() {
         setResult(null);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/similarity', {
+            const response = await axios.post(`${API_URL}/api/similarity`, {
                 sentence1: sentence1.trim(),
                 sentence2: sentence2.trim()
             });
@@ -64,7 +67,7 @@ function App() {
                 <header className="header">
                     <div className="header-content">
                         <h1 className="title">
-                            <span className="gradient-text">Text Similarity Checker</span>
+                            <span className="gradient-text">Text Similarity Checker -by Jaideep Vantipalli</span>
                         </h1>
                         <p className="subtitle">
                             Analyze text similarity using TF-IDF Vectorization and Cosine Similarity

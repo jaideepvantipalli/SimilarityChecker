@@ -12,12 +12,19 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from similarity_engine import calculate_similarity
 import logging
+import os
 
 # Initialize Flask app
 app = Flask(__name__)
 
 # Enable CORS for React frontend
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+# In production, this will use the ALLOWED_ORIGINS environment variable
+# In development, it allows all origins
+allowed_origins = os.environ.get('ALLOWED_ORIGINS', '*')
+if allowed_origins != '*':
+    allowed_origins = [origin.strip() for origin in allowed_origins.split(',')]
+
+CORS(app, resources={r"/api/*": {"origins": allowed_origins}})
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
